@@ -11,6 +11,11 @@ import { join } from "node:path";
 const line =
   "App printed 40 copies after I clicked Print 40 times because the first click felt ignored.";
 
+// Gate guard: the sealed scorer accepts 1-200 characters of UTF-8 text.
+if (line.length < 1 || line.length > 200) {
+  throw new Error(`entry line is ${line.length} characters, outside the 1-200 gate`);
+}
+
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
